@@ -16,6 +16,9 @@ const appWindows = {
   labels_window: {
     folder: "windows/labels",
   },
+  movies_window: {
+    folder: "windows/movies",
+  },
 } as const satisfies Record<
   AppWindowName,
   {
