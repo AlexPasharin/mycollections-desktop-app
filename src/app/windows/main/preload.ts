@@ -8,6 +8,7 @@ import {
   OPEN_ARTIST_WINDOW,
   OPEN_ENTRY_WINDOW,
   OPEN_LABELS_WINDOW,
+  OPEN_MOVIES_WINDOW,
   OPEN_TAGS_WINDOW,
   QUERY_ARTIST,
   SEARCH_ENTRIES,
@@ -20,6 +21,7 @@ import type {
   SearchEntriesParams,
 } from "@/types/entries";
 import type { CreateLabelsWindowParams } from "@/types/labels";
+import type { CreateMoviesWindowParams } from "@/types/movies";
 import type { CreateTagsWindowParams } from "@/types/tags";
 
 const api = {
@@ -39,6 +41,8 @@ const api = {
     ipcRenderer.send(OPEN_TAGS_WINDOW, params),
   openNewLabelsWindow: (params: CreateLabelsWindowParams) =>
     ipcRenderer.send(OPEN_LABELS_WINDOW, params),
+  openNewMoviesWindow: (params: CreateMoviesWindowParams) =>
+    ipcRenderer.send(OPEN_MOVIES_WINDOW, params),
 } as const satisfies API;
 
 contextBridge.exposeInMainWorld("api", api);

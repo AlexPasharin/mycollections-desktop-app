@@ -22,6 +22,9 @@ declare const TAGS_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 declare const LABELS_WINDOW_WEBPACK_ENTRY: string;
 declare const LABELS_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 
+declare const MOVIES_WINDOW_WEBPACK_ENTRY: string;
+declare const MOVIES_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
+
 const appWindows = {
   main_window: {
     preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
@@ -42,6 +45,10 @@ const appWindows = {
   labels_window: {
     preload: LABELS_WINDOW_PRELOAD_WEBPACK_ENTRY,
     html: LABELS_WINDOW_WEBPACK_ENTRY,
+  },
+  movies_window: {
+    preload: MOVIES_WINDOW_PRELOAD_WEBPACK_ENTRY,
+    html: MOVIES_WINDOW_WEBPACK_ENTRY,
   },
 } as const satisfies Record<
   AppWindowName,

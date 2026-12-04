@@ -5,6 +5,7 @@ import createArtistWindow from "./app/windows/artist/createWindow";
 import createEntryWindow from "./app/windows/entry/createWindow";
 import createLabelsWindow from "./app/windows/labels/createWindow";
 import createMainWindow from "./app/windows/main/create";
+import createMoviesWindow from "./app/windows/movies/createWindow";
 import createTagsWindow from "./app/windows/tags/createWindow";
 import type {
   CreateArtistWindowParams,
@@ -24,6 +25,7 @@ import {
   FETCH_LABELS,
   CREATE_LABEL,
   FETCH_COUNTRIES,
+  FETCH_MOVIES,
   FETCH_TAGS,
   CREATE_TAG,
   FETCH_ENTRY_TYPES,
@@ -34,6 +36,7 @@ import {
   DELETE_RELEASE,
   OPEN_ARTIST_WINDOW,
   OPEN_ENTRY_WINDOW,
+  OPEN_MOVIES_WINDOW,
   OPEN_TAGS_WINDOW,
   OPEN_LABELS_WINDOW,
   QUERY_ARTIST,
@@ -61,6 +64,7 @@ import {
 } from "@/db/entries";
 import { fetchReleasesFormats } from "@/db/formats";
 import { fetchLabels, createLabel } from "@/db/labels";
+import { fetchMovies } from "@/db/movies";
 import {
   createMusicalRelease,
   deleteRelease,
@@ -85,6 +89,7 @@ import type {
   CreateLabelInput,
   CreateLabelsWindowParams,
 } from "@/types/labels";
+import type { CreateMoviesWindowParams } from "@/types/movies";
 import type {
   CreateMusicalReleaseInput,
   GetEntryReleasesOptions,
@@ -172,6 +177,9 @@ await app.whenReady().then(async () => {
   ipcMain.handle(FETCH_COUNTRIES, (_, dbSource: DbSource) =>
     fetchCountries(dbSource),
   );
+  ipcMain.handle(FETCH_MOVIES, (_, dbSource: DbSource) =>
+    fetchMovies(dbSource),
+  );
   ipcMain.handle(FETCH_TAGS, (_, dbSource: DbSource) => fetchTags(dbSource));
   ipcMain.handle(CREATE_TAG, (_, input: CreateTagInput, dbSource: DbSource) =>
     createTag(input, dbSource),
@@ -219,6 +227,10 @@ await app.whenReady().then(async () => {
 
   ipcMain.on(OPEN_LABELS_WINDOW, (_event, params: CreateLabelsWindowParams) => {
     void createLabelsWindow(params);
+  });
+
+  ipcMain.on(OPEN_MOVIES_WINDOW, (_event, params: CreateMoviesWindowParams) => {
+    void createMoviesWindow(params);
   });
 
   await createMainWindow();
