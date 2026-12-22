@@ -2,6 +2,7 @@ import type { FC } from "react";
 
 import type { ValidatedUpsertEntryFormDraft } from "../upsertEntryFormUtils/formValues";
 
+import EntryDiscogsUrlLinks from "@/app/components/EntryDiscogsUrlLinks";
 import FormPreviewField, {
   FormPreviewBlockField,
 } from "@/app/components/Form/FormPreviewField";
@@ -75,9 +76,7 @@ const UpsertEntryFormPreview: FC<UpsertEntryFormPreviewProps> = ({
         {discogsUrl === null ? (
           orPlaceholder(discogsUrl)
         ) : (
-          <a href={discogsUrl} target="_blank" rel="noreferrer">
-            {discogsUrl}
-          </a>
+          <EntryDiscogsUrlLinks discogsUrl={discogsUrl} />
         )}
       </FormPreviewField>
       <FormPreviewField label="Tags">

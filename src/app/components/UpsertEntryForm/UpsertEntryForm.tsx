@@ -482,7 +482,7 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
           <input
             id="upsert-entry-discogs-url"
             className="px-2 py-[0.35rem] text-base"
-            type="url"
+            type="text"
             placeholder="https://www.discogs.com/master/<id>-..."
             value={formState.discogsUrl.value}
             onChange={(e) => setFieldValue("discogsUrl", () => e.target.value)}

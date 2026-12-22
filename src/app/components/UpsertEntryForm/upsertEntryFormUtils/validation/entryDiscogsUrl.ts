@@ -39,12 +39,12 @@ export const validateEntryDiscogsUrl: FormValidationFn<
 };
 
 const entryDiscogsUrlPattern =
-  /^https:\/\/www\.discogs\.com\/(master|release)\/\d+-./;
+  /^https:\/\/www\.discogs\.com\/(master|release)\/\d+-[^,]+(,https:\/\/www\.discogs\.com\/(master|release)\/\d+-[^,]+)*$/;
 
 const entryDiscogsUrlSchema = z
   .string()
   .trim()
   .refine(
     (value) => value === "" || entryDiscogsUrlPattern.test(value),
-    "Discogs URL must be of the form https://www.discogs.com/(master or release)/<numerical id>-<arbitrary text>",
+    "Discogs URL must be a comma-separated list of URLs of the form https://www.discogs.com/(master or release)/<numerical id>-<arbitrary text>",
   );

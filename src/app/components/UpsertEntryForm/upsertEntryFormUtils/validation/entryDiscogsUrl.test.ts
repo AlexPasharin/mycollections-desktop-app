@@ -20,6 +20,13 @@ describe("validateEntryDiscogsUrl", () => {
     expect(validateUrl(releaseUrl).validatedValue).toBe(releaseUrl);
   });
 
+  it("accepts a comma-separated list of master and release Discogs URLs", () => {
+    const discogsUrl =
+      "https://www.discogs.com/master/123456-queen-title,https://www.discogs.com/release/789012-queen-title";
+
+    expect(validateUrl(discogsUrl).validatedValue).toBe(discogsUrl);
+  });
+
   it("trims surrounding whitespace and reports a notification", () => {
     const result = validateUrl(
       "  https://www.discogs.com/master/123456-queen-title  ",
@@ -40,6 +47,10 @@ describe("validateEntryDiscogsUrl", () => {
       "https://www.discogs.com/master/abc-title",
       "https://www.discogs.com/master/123",
       "https://www.discogs.com/release/456",
+      "https://www.discogs.com/master/123456-queen-title, https://www.discogs.com/release/789012-queen-title",
+      "https://www.discogs.com/master/123456-queen-title,",
+      "https://www.discogs.com/master/123-,queen-title",
+      "https://www.discogs.com/master/123456-queen-title,not-a-url",
     ];
 
     for (const value of invalidUrls) {
@@ -48,7 +59,7 @@ describe("validateEntryDiscogsUrl", () => {
       expect(result.errors).toEqual([
         {
           message:
-            "Discogs URL must be of the form https://www.discogs.com/(master or release)/<numerical id>-<arbitrary text>",
+            "Discogs URL must be a comma-separated list of URLs of the form https://www.discogs.com/(master or release)/<numerical id>-<arbitrary text>",
         },
       ]);
     }
