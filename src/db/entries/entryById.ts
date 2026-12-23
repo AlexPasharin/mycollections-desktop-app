@@ -9,7 +9,7 @@ import { CHILD_RELATION, PARENT_RELATION } from "@/constants";
 import type { DB } from "@/types/db/database";
 import type {
   EntryAltNameInfo,
-  EntryArtistInfo,
+  EntryByIdArtist,
   EntryByIdResult,
   EntryTypeInfo,
   GetEntryById,
@@ -43,12 +43,13 @@ export const fetchEntryByIdResult = async (
       "musicalEntries.partOfQueenCollection",
       "musicalEntries.relationToQueen",
 
-      sql<EntryArtistInfo[]>`coalesce(
+      sql<EntryByIdArtist[]>`coalesce(
         jsonb_agg(DISTINCT jsonb_build_object(
           'artistId', ${sql.ref("musicalEntriesArtists.artistId")},
           'entryArtistAltNameId', ${sql.ref("musicalEntriesArtists.entryArtistNameId")},
           'isEntriesMainArtist', ${sql.ref("musicalEntriesArtists.isEntriesMainArtist")},
-          'artistName', coalesce(${sql.ref("alternativeArtistNames.name")}, ${sql.ref("artists.name")})
+          'artistName', coalesce(${sql.ref("alternativeArtistNames.name")}, ${sql.ref("artists.name")}),
+          'artistSortKey', coalesce(${sql.ref("artists.nameForSorting")}, ${sql.ref("artists.name")})
         )) FILTER (WHERE ${sql.ref("musicalEntriesArtists.id")} IS NOT NULL),
         '[]'::jsonb
       )`.as("artists"),

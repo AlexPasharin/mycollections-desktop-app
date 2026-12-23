@@ -9,6 +9,7 @@ import {
   FETCH_ENTRY_TYPES,
   FETCH_TAGS,
   GET_ARTIST_BY_ID,
+  QUERY_ARTIST,
   UPDATE_ARTIST,
   OPEN_ARTIST_WINDOW,
   OPEN_ENTRY_WINDOW,
@@ -25,6 +26,8 @@ import type {
 } from "@/types/entries";
 
 const api = {
+  queryArtists: (query: string, dbSource: DbSource) =>
+    ipcRenderer.invoke(QUERY_ARTIST, query, dbSource),
   getArtistById: (artistId: string, dbSource: DbSource) =>
     ipcRenderer.invoke(GET_ARTIST_BY_ID, artistId, dbSource),
   updateArtist: (input: UpdateArtistInput, dbSource: DbSource) =>

@@ -152,6 +152,9 @@ const fetchReleaseSpecialArtists = (
       sql<string>`coalesce(${sql.ref("alternativeArtistNames.name")}, ${sql.ref("artists.name")})`.as(
         "artistName",
       ),
+      sql<string>`coalesce(${sql.ref("artists.nameForSorting")}, ${sql.ref("artists.name")})`.as(
+        "artistSortKey",
+      ),
     ])
     .execute();
 

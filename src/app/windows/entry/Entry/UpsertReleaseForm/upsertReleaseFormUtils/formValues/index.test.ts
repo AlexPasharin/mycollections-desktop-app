@@ -69,6 +69,7 @@ const release: ReleaseByIdResult = {
       entryArtistAltNameId: "alt-artist-1",
       isReleasesMainArtist: true,
       artistName: "Special Artist",
+      artistSortKey: "Special Artist",
     },
   ],
   parentReleases: [

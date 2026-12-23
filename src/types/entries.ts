@@ -41,6 +41,12 @@ export type EntrySearchResult = {
   artists: EntrySearchResultArtist[];
 };
 
+/** Artist of an entry as returned by `getEntryById`. */
+export type EntryByIdArtist = EntryArtistInfo & {
+  /** Artist's name for sorting when set, otherwise the artist's main name. */
+  artistSortKey: string;
+};
+
 export type EntryArtistInfo = {
   artistId: string;
   isEntriesMainArtist: boolean | null;
@@ -75,7 +81,7 @@ export type EntryByIdResult = {
   discogsUrl: string | null;
   partOfQueenCollection: boolean;
   relationToQueen: string | null;
-  artists: EntryArtistInfo[];
+  artists: EntryByIdArtist[];
   types: EntryTypeInfo[];
   altNames: EntryAltNameInfo[];
   tags: TagListItem[];

@@ -6,7 +6,11 @@ import {
 } from "./validation";
 
 import type { GeneralizedDateFormInputValue } from "@/app/components/GeneralizedDateFormInput";
-import type { UpsertArtistRow } from "@/app/components/UpsertArtistsSection/upsertArtistRow";
+import {
+  compareArtistsForDisplay,
+  newArtistRow,
+  type UpsertArtistRow,
+} from "@/app/components/UpsertArtistsSection/upsertArtistRow";
 import { CHILD_RELATION, PARENT_RELATION } from "@/constants";
 import type { DbSource } from "@/db/db-source";
 import type { RelatedItemRelation } from "@/types/common";
@@ -198,21 +202,32 @@ const artistsToFormValue = (
   defaultArtistId: string | undefined,
 ): UpsertArtistRow[] => {
   if (artists !== undefined) {
-    return artists.map(
-      ({ artistId, entryArtistAltNameId, isEntriesMainArtist }) =>
-        withNewId({
+    return [...artists]
+      .sort((a, b) =>
+        compareArtistsForDisplay(
+          {
+            isMainArtist: a.isEntriesMainArtist ?? false,
+            sortKey: a.artistSortKey,
+          },
+          {
+            isMainArtist: b.isEntriesMainArtist ?? false,
+            sortKey: b.artistSortKey,
+          },
+        ),
+      )
+      .map(({ artistId, entryArtistAltNameId, isEntriesMainArtist }) =>
+        newArtistRow({
           artistId,
           entryArtistAltNameId: entryArtistAltNameId ?? "",
           isMainArtist: isEntriesMainArtist ?? false,
         }),
-    );
+      );
   }
 
   if (defaultArtistId) {
     return [
-      withNewId({
+      newArtistRow({
         artistId: defaultArtistId,
-        entryArtistAltNameId: "",
         isMainArtist: true,
       }),
     ];
