@@ -78,7 +78,7 @@ export type EntryByIdResult = {
   mainName: string;
   originalReleaseDate: GeneralizedDateFromDb;
   comment: string | null;
-  discogsUrl: string | null;
+  discogsUrls: string[];
   partOfQueenCollection: boolean;
   relationToQueen: string | null;
   artists: EntryByIdArtist[];

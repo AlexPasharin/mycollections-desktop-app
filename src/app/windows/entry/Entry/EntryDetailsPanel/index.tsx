@@ -29,7 +29,7 @@ const EntryDetailsPanel: FC<EntryDetailsPanelProps> = ({
     types,
     altNames,
     originalReleaseDate,
-    discogsUrl,
+    discogsUrls,
     partOfQueenCollection,
     relationToQueen,
     tags,
@@ -78,10 +78,12 @@ const EntryDetailsPanel: FC<EntryDetailsPanelProps> = ({
         )}
       </div>
 
-      {discogsUrl && (
+      {discogsUrls.length > 0 && (
         <div className={fieldClassName}>
-          <span className={fieldLabelClassName}>Discogs url: </span>
-          <EntryDiscogsUrlLinks discogsUrl={discogsUrl} />
+          <span className={fieldLabelClassName}>
+            {discogsUrls.length > 1 ? "Discogs urls: " : "Discogs url: "}
+          </span>
+          <EntryDiscogsUrlLinks discogsUrls={discogsUrls} />
         </div>
       )}
 

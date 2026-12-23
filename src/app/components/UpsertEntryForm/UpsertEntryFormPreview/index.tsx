@@ -25,7 +25,9 @@ const UpsertEntryFormPreview: FC<UpsertEntryFormPreviewProps> = ({
   allEntryTypes,
 }) => {
   const originalReleaseDate = generalizedDateToString(form.originalReleaseDate);
-  const discogsUrl = nullIfEmpty(form.discogsUrl);
+  const discogsUrls = form.discogsUrls
+    .map(({ url }) => url.trim())
+    .filter((url) => url !== "");
   const comment = nullIfEmpty(form.comment);
   const relationToQueen = nullIfEmpty(form.relationToQueen);
 
@@ -54,11 +56,13 @@ const UpsertEntryFormPreview: FC<UpsertEntryFormPreviewProps> = ({
       <FormPreviewField label="Original release date">
         {orPlaceholder(originalReleaseDate)}
       </FormPreviewField>
-      <FormPreviewField label="Discogs URL">
-        {discogsUrl === null ? (
-          orPlaceholder(discogsUrl)
+      <FormPreviewField
+        label={discogsUrls.length > 1 ? "Discogs URLs" : "Discogs URL"}
+      >
+        {discogsUrls.length === 0 ? (
+          orPlaceholder(null)
         ) : (
-          <EntryDiscogsUrlLinks discogsUrl={discogsUrl} />
+          <EntryDiscogsUrlLinks discogsUrls={discogsUrls} />
         )}
       </FormPreviewField>
       <FormPreviewField label="Tags">

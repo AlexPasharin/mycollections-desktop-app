@@ -9,7 +9,7 @@ const entry: UpsertReleaseFormEntry = {
   mainName: "Album",
   originalReleaseDate: { year: 1980, month: 1, day: 15 },
   comment: null,
-  discogsUrl: null,
+  discogsUrls: [],
   partOfQueenCollection: false,
   relationToQueen: null,
   artists: [],

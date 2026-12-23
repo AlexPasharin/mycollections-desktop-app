@@ -7,9 +7,11 @@ import {
 } from "react";
 
 import UpsertEntryAltNamesSection from "./UpsertEntryAltNamesSection";
+import UpsertEntryDiscogsUrlsSection from "./UpsertEntryDiscogsUrlsSection";
 import UpsertEntryFormPreview from "./UpsertEntryFormPreview";
 import {
   defaultAltNameRow,
+  defaultDiscogsUrlRow,
   defaultRelatedEntryRow,
   initialUpsertEntryFormDraft,
   type UpsertEntryFormDraft,
@@ -88,9 +90,7 @@ const MAIN_NAME_FIELD_ERROR_ID = "upsert-entry-main-name-error";
 const MAIN_NAME_FIELD_NOTIFICATIONS_ID = "upsert-entry-main-name-notifications";
 const ORIGINAL_RELEASE_DATE_FIELD_ERROR_ID =
   "upsert-entry-original-release-date-error";
-const DISCOGS_URL_FIELD_ERROR_ID = "upsert-entry-discogs-url-error";
-const DISCOGS_URL_FIELD_NOTIFICATIONS_ID =
-  "upsert-entry-discogs-url-notifications";
+const ALT_NAMES_FIELD_NOTIFICATIONS_ID = "upsert-entry-alt-names-notifications";
 const COMMENT_FIELD_NOTIFICATIONS_ID = "upsert-entry-comment-notifications";
 const RELATION_TO_QUEEN_FIELD_NOTIFICATIONS_ID =
   "upsert-entry-relation-to-queen-notifications";
@@ -202,6 +202,30 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
 
       return next;
     });
+  };
+
+  const setDiscogsUrl = (rowId: string, url: string) => {
+    setFieldValue("discogsUrls", (prev) =>
+      prev.discogsUrls.value.map((row) =>
+        row.id === rowId ? { ...row, url } : row,
+      ),
+    );
+  };
+
+  const addDiscogsUrl = () => {
+    setFieldValue("discogsUrls", (prev) => [
+      ...prev.discogsUrls.value,
+      defaultDiscogsUrlRow(),
+    ]);
+  };
+
+  const removeDiscogsUrl = (rowId: string) => {
+    clearFieldFeedback("discogsUrls", rowId);
+
+    setField("discogsUrls", (prev) => ({
+      ...prev.discogsUrls,
+      value: prev.discogsUrls.value.filter((row) => row.id !== rowId),
+    }));
   };
 
   const addAltNameRow = () => {
@@ -380,25 +404,14 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
 
   const mainNameErrors = formState.mainName.errors;
   const originalReleaseDateErrors = formState.originalReleaseDate.errors;
-  const discogsUrlErrors = formState.discogsUrl.errors;
-  const discogsUrlNotifications = formState.discogsUrl.notifications;
   const commentNotifications = formState.comment.notifications;
   const relationToQueenNotifications = formState.relationToQueen.notifications;
   const altNamesNotifications = formState.altNames.notifications;
   const hasMainNameErrors = mainNameErrors.length > 0;
   const hasOriginalReleaseDateErrors = originalReleaseDateErrors.length > 0;
-  const hasDiscogsUrlErrors = discogsUrlErrors.length > 0;
-  const hasDiscogsUrlNotifications = discogsUrlNotifications.length > 0;
   const hasCommentNotifications = commentNotifications.length > 0;
   const hasRelationToQueenNotifications =
     relationToQueenNotifications.length > 0;
-
-  const discogsUrlDescribedByIds = [
-    hasDiscogsUrlErrors ? DISCOGS_URL_FIELD_ERROR_ID : null,
-    hasDiscogsUrlNotifications ? DISCOGS_URL_FIELD_NOTIFICATIONS_ID : null,
-  ]
-    .filter((id): id is string => id !== null)
-    .join(" ");
 
   return (
     <div className="mt-4">
@@ -489,35 +502,16 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
 
         <FormSectionsDivider />
 
-        <div className="mb-[0.65rem] flex flex-col gap-[0.35rem]">
-          <label
-            className="mb-3 text-base leading-snug font-semibold"
-            htmlFor="upsert-entry-discogs-url"
-          >
-            Discogs URL
-          </label>
-          <input
-            id="upsert-entry-discogs-url"
-            className="px-2 py-[0.35rem] text-base"
-            type="text"
-            placeholder="https://www.discogs.com/master/<id>-..."
-            value={formState.discogsUrl.value}
-            onChange={(e) => setFieldValue("discogsUrl", () => e.target.value)}
-            onFocus={() => onFocus("discogsUrl")}
-            onBlur={() => onBlur("discogsUrl")}
-            aria-invalid={hasDiscogsUrlErrors}
-            aria-describedby={discogsUrlDescribedByIds || undefined}
-            autoComplete="off"
-          />
-          <ErrorMessages
-            id={DISCOGS_URL_FIELD_ERROR_ID}
-            messages={discogsUrlErrors}
-          />
-          <NotificationMessages
-            id={DISCOGS_URL_FIELD_NOTIFICATIONS_ID}
-            messages={discogsUrlNotifications}
-          />
-        </div>
+        <UpsertEntryDiscogsUrlsSection
+          discogsUrls={formState.discogsUrls.value}
+          errors={formState.discogsUrls.errors}
+          notifications={formState.discogsUrls.notifications}
+          onChangeUrl={setDiscogsUrl}
+          onAddRow={addDiscogsUrl}
+          onRemoveRow={removeDiscogsUrl}
+          onFocus={(rowId) => onFocus("discogsUrls", rowId)}
+          onBlur={() => onBlur("discogsUrls")}
+        />
 
         <FormSectionsDivider />
 
@@ -549,7 +543,7 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
           onBlur={() => onBlur("altNames")}
         />
         <NotificationMessages
-          id={DISCOGS_URL_FIELD_NOTIFICATIONS_ID}
+          id={ALT_NAMES_FIELD_NOTIFICATIONS_ID}
           messages={altNamesNotifications}
         />
 
