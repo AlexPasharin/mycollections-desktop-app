@@ -4,6 +4,7 @@ import api from "../../api";
 
 import CopyTextCta from "@/app/components/CopyTextCta";
 import DataWithErrorDisplay from "@/app/components/DataWithErrorDisplay";
+import EntryDiscogsUrlLinks from "@/app/components/EntryDiscogsUrlLinks";
 import type { DbSource } from "@/db/db-source";
 import type { EntryByIdResult, RelatedEntryItem } from "@/types/entries";
 import { formatEntryArtistsLabel } from "@/utils/artist";
@@ -28,7 +29,7 @@ const EntryDetailsPanel: FC<EntryDetailsPanelProps> = ({
     types,
     altNames,
     originalReleaseDate,
-    discogsUrl,
+    discogsUrls,
     partOfQueenCollection,
     relationToQueen,
     tags,
@@ -77,13 +78,13 @@ const EntryDetailsPanel: FC<EntryDetailsPanelProps> = ({
         )}
       </div>
 
-      {discogsUrl && (
-        <p className={fieldClassName}>
-          <span className={fieldLabelClassName}>Discogs url: </span>
-          <a href={discogsUrl} target="_blank" rel="noreferrer">
-            {discogsUrl}
-          </a>
-        </p>
+      {discogsUrls.length > 0 && (
+        <div className={fieldClassName}>
+          <span className={fieldLabelClassName}>
+            {discogsUrls.length > 1 ? "Discogs urls: " : "Discogs url: "}
+          </span>
+          <EntryDiscogsUrlLinks discogsUrls={discogsUrls} />
+        </div>
       )}
 
       {partOfQueenCollection && (

@@ -33,7 +33,7 @@ type UpsertMusicalEntryInputPayload = {
 export const toUpsertMusicalEntryInput = ({
   mainName,
   originalReleaseDate,
-  discogsUrl,
+  discogsUrls,
   comment,
   selectedTags,
   selectedTypes,
@@ -46,7 +46,7 @@ export const toUpsertMusicalEntryInput = ({
   entry: {
     mainName,
     originalReleaseDate: generalizedDateToString(originalReleaseDate),
-    discogsUrl: nullIfEmpty(discogsUrl),
+    discogsUrl: nullIfEmpty(discogsUrls.map(({ url }) => url).join(",")),
     comment: nullIfEmpty(comment),
     partOfQueenCollection,
     relationToQueen: partOfQueenCollection

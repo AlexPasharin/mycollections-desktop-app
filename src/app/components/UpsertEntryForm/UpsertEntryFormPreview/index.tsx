@@ -3,6 +3,7 @@ import type { FC } from "react";
 import type { ValidatedUpsertEntryFormDraft } from "../upsertEntryFormUtils/formValues";
 
 import ArtistsPreview from "@/app/components/ArtistsPreview";
+import EntryDiscogsUrlLinks from "@/app/components/EntryDiscogsUrlLinks";
 import FormPreviewField, {
   FormPreviewBlockField,
 } from "@/app/components/Form/FormPreviewField";
@@ -24,7 +25,9 @@ const UpsertEntryFormPreview: FC<UpsertEntryFormPreviewProps> = ({
   allEntryTypes,
 }) => {
   const originalReleaseDate = generalizedDateToString(form.originalReleaseDate);
-  const discogsUrl = nullIfEmpty(form.discogsUrl);
+  const discogsUrls = form.discogsUrls
+    .map(({ url }) => url.trim())
+    .filter((url) => url !== "");
   const comment = nullIfEmpty(form.comment);
   const relationToQueen = nullIfEmpty(form.relationToQueen);
 
@@ -53,13 +56,13 @@ const UpsertEntryFormPreview: FC<UpsertEntryFormPreviewProps> = ({
       <FormPreviewField label="Original release date">
         {orPlaceholder(originalReleaseDate)}
       </FormPreviewField>
-      <FormPreviewField label="Discogs URL">
-        {discogsUrl === null ? (
-          orPlaceholder(discogsUrl)
+      <FormPreviewField
+        label={discogsUrls.length > 1 ? "Discogs URLs" : "Discogs URL"}
+      >
+        {discogsUrls.length === 0 ? (
+          orPlaceholder(null)
         ) : (
-          <a href={discogsUrl} target="_blank" rel="noreferrer">
-            {discogsUrl}
-          </a>
+          <EntryDiscogsUrlLinks discogsUrls={discogsUrls} />
         )}
       </FormPreviewField>
       <FormPreviewField label="Tags">

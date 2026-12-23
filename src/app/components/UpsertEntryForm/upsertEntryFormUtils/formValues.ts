@@ -1,7 +1,7 @@
 import {
   validateAltNames,
   validateArtists,
-  validateEntryDiscogsUrl,
+  validateEntryDiscogsUrls,
   validateRelatedEntries,
 } from "./validation";
 
@@ -46,6 +46,14 @@ export type UpsertEntryAltNameRow = {
 export const defaultAltNameRow = (name = ""): UpsertEntryAltNameRow =>
   withNewId({ name });
 
+export type UpsertEntryDiscogsUrlRow = {
+  id: string;
+  url: string;
+};
+
+export const defaultDiscogsUrlRow = (url = ""): UpsertEntryDiscogsUrlRow =>
+  withNewId({ url });
+
 export type UpsertEntryRelatedEntryRow = RelatedOrderedItemRow & {
   entryId: string;
 };
@@ -67,7 +75,7 @@ export const defaultRelatedEntryRow = (
 export type UpsertEntryFormDraft = {
   mainName: string;
   originalReleaseDate: GeneralizedDateFormInputValue;
-  discogsUrl: string;
+  discogsUrls: UpsertEntryDiscogsUrlRow[];
   comment: string;
   selectedTags: Set<TagId>;
   selectedTypes: Set<string>;
@@ -112,7 +120,7 @@ export const initialUpsertEntryFormDraft = ({
   const {
     mainName,
     originalReleaseDate,
-    discogsUrl,
+    discogsUrls,
     comment,
     partOfQueenCollection,
     relationToQueen,
@@ -156,9 +164,9 @@ export const initialUpsertEntryFormDraft = ({
       validationFn: (state) =>
         validateReleaseDate(state.originalReleaseDate.value),
     },
-    discogsUrl: {
-      value: discogsUrl ?? "",
-      validationFn: validateEntryDiscogsUrl,
+    discogsUrls: {
+      value: (discogsUrls ?? [""]).map((url) => defaultDiscogsUrlRow(url)),
+      validationFn: validateEntryDiscogsUrls,
     },
     comment: {
       value: comment ?? "",

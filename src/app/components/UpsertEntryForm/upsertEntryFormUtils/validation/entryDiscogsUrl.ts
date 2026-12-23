@@ -1,50 +1,62 @@
-import z from "zod";
-
 import type {
+  UpsertEntryDiscogsUrlRow,
   UpsertEntryFormDraft,
   ValidatedUpsertEntryFormDraft,
 } from "../formValues";
 
-import type { FormValidationFn } from "@/types/form";
+import type { FormFeedbackMessages, FormValidationFn } from "@/types/form";
 
-export const validateEntryDiscogsUrl: FormValidationFn<
+export const validateEntryDiscogsUrls: FormValidationFn<
   UpsertEntryFormDraft,
   ValidatedUpsertEntryFormDraft,
-  "discogsUrl"
+  "discogsUrls"
 > = (state) => {
-  const value = state.discogsUrl.value;
-  const validationResult = entryDiscogsUrlSchema.safeParse(value);
+  const errors: FormFeedbackMessages = [];
+  const notifications: FormFeedbackMessages = [];
+  const seenUrls = new Map<string, string[]>();
+  const normalizedRows: UpsertEntryDiscogsUrlRow[] = [];
 
-  if (!validationResult.success) {
-    const errors = validationResult.error.issues.map(({ message }) => ({
-      message,
-    }));
+  for (const row of state.discogsUrls.value) {
+    const { id } = row;
+    const url = row.url.trim();
 
-    return {
-      value,
-      errors,
-      notifications: [],
-    };
+    normalizedRows.push({ ...row, url });
+
+    if (url === "") {
+      errors.push({ message: "Discogs URL cannot be empty.", sources: [id] });
+
+      continue;
+    }
+
+    if (url !== row.url) {
+      notifications.push({
+        message: "Note: value has been trimmed",
+        sources: [id],
+      });
+    }
+
+    if (entryDiscogsUrlPattern.test(url)) {
+      seenUrls.set(url, [...(seenUrls.get(url) ?? []), id]);
+    } else {
+      errors.push({ message: INVALID_URL_MESSAGE, sources: [id] });
+    }
   }
 
-  const validatedValue = validationResult.data;
+  for (const [url, sources] of seenUrls.entries()) {
+    if (sources.length > 1) {
+      errors.push({ message: `Duplicate Discogs URL "${url}".`, sources });
+    }
+  }
 
-  return {
-    validatedValue,
-    notifications:
-      validatedValue === value
-        ? []
-        : [{ message: "Note: value has been trimmed" }],
-  };
+  if (errors.length > 0) {
+    return { value: normalizedRows, errors, notifications };
+  }
+
+  return { validatedValue: normalizedRows, notifications };
 };
 
 const entryDiscogsUrlPattern =
-  /^https:\/\/www\.discogs\.com\/(master|release)\/\d+-./;
+  /^https:\/\/www\.discogs\.com\/(master|release)\/\d+-[^,\s]+$/;
 
-const entryDiscogsUrlSchema = z
-  .string()
-  .trim()
-  .refine(
-    (value) => value === "" || entryDiscogsUrlPattern.test(value),
-    "Discogs URL must be of the form https://www.discogs.com/(master or release)/<numerical id>-<arbitrary text>",
-  );
+const INVALID_URL_MESSAGE =
+  "Discogs URL must be of the form https://www.discogs.com/(master or release)/<numerical id>-<arbitrary text>";

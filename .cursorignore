@@ -1,0 +1,10 @@
+# Secrets: block Agent/Tab file access. Terminal access is gated by hooks.
+.env
+.env.*
+!.env.sample
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+!**/.env*.example

@@ -45,6 +45,7 @@ enum ArtistType {
   BAND
   ARTIST
   ORCHESTRA
+  CHORUS
   DUET
   SHOW_CAST
   COMPOSER

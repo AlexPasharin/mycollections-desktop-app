@@ -32,7 +32,10 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "  A Night at the Opera  ",
         originalReleaseDate: { year: "1975", month: "11", day: "21" },
-        discogsUrl: "https://www.discogs.com/master/123-title",
+        discogsUrls: [
+          { id: "url-1", url: "https://www.discogs.com/master/123-title" },
+          { id: "url-3", url: "https://www.discogs.com/release/456-title" },
+        ],
         comment: "  Studio album  ",
         selectedTags: new Set(["tag-a", "tag-b"]),
         selectedTypes: new Set(["type-1"]),
@@ -56,7 +59,8 @@ describe("toUpsertMusicalEntryInput", () => {
       entry: {
         mainName: "  A Night at the Opera  ",
         originalReleaseDate: "1975-11-21",
-        discogsUrl: "https://www.discogs.com/master/123-title",
+        discogsUrl:
+          "https://www.discogs.com/master/123-title,https://www.discogs.com/release/456-title",
         comment: "Studio album",
         partOfQueenCollection: true,
         relationToQueen: "Core album",
@@ -91,7 +95,7 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "News of the World",
         originalReleaseDate: { year: "", month: "", day: "" },
-        discogsUrl: "   ",
+        discogsUrls: [],
         comment: "",
         selectedTags: new Set(),
         selectedTypes: new Set(),
@@ -123,7 +127,7 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "Flash Gordon",
         originalReleaseDate: { year: "1980", month: "", day: "" },
-        discogsUrl: "",
+        discogsUrls: [],
         comment: "",
         selectedTags: new Set(["tag-a"]),
         selectedTypes: new Set(),
@@ -141,7 +145,7 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "A Kind of Magic",
         originalReleaseDate: { year: "1986", month: "", day: "" },
-        discogsUrl: "",
+        discogsUrls: [],
         comment: "",
         selectedTags: new Set(),
         selectedTypes: new Set(),
@@ -159,7 +163,7 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "Queen",
         originalReleaseDate: { year: "1973", month: "", day: "" },
-        discogsUrl: "",
+        discogsUrls: [],
         comment: "",
         selectedTags: new Set(),
         selectedTypes: new Set(),
@@ -175,7 +179,7 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "Queen II",
         originalReleaseDate: { year: "1974", month: "3", day: "" },
-        discogsUrl: "",
+        discogsUrls: [],
         comment: "",
         selectedTags: new Set(),
         selectedTypes: new Set(),
@@ -198,7 +202,7 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "The Game",
         originalReleaseDate: { year: "1980", month: "", day: "" },
-        discogsUrl: "",
+        discogsUrls: [],
         comment: "",
         selectedTags: new Set(),
         selectedTypes: new Set(),
@@ -216,7 +220,7 @@ describe("toUpsertMusicalEntryInput", () => {
       toUpsertMusicalEntryInput({
         mainName: "Jazz",
         originalReleaseDate: { year: "1978", month: "", day: "" },
-        discogsUrl: "",
+        discogsUrls: [],
         comment: "",
         selectedTags: new Set(),
         selectedTypes: new Set(),

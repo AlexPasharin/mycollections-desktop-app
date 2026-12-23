@@ -98,8 +98,11 @@ export const fetchEntryByIdResult = async (
     fetchRelatedEntries(db, entryId, CHILD_RELATION),
   ]);
 
+  const { discogsUrl, ...entryRest } = entry;
+
   return {
-    ...entry,
+    ...entryRest,
+    discogsUrls: parseDiscogsUrls(discogsUrl),
     originalReleaseDate: parseStringAsGeneralizedDate(
       entry.originalReleaseDate,
     ),
@@ -110,3 +113,11 @@ export const fetchEntryByIdResult = async (
 
 export const getEntryById: GetEntryById = (entryId, dbSource) =>
   fetchEntryByIdResult(dbClient(dbSource), entryId);
+
+const parseDiscogsUrls = (discogsUrl: string | null): string[] =>
+  discogsUrl === null
+    ? []
+    : discogsUrl
+        .split(",")
+        .map((url) => url.trim())
+        .filter((url) => url !== "");
