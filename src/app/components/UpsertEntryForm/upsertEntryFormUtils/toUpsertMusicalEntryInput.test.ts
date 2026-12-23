@@ -23,6 +23,7 @@ const artistRow = (
   artistId,
   entryArtistAltNameId,
   isMainArtist,
+  lookup: { status: "idle" },
 });
 
 describe("toUpsertMusicalEntryInput", () => {

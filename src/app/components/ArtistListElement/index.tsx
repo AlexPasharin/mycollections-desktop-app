@@ -12,7 +12,7 @@ const ArtistListElement: FC<ArtistProps> = ({ artist, onArtistSelect }) => {
 
   return (
     <li
-      className="cursor-pointer font-semibold"
+      className="origin-left cursor-pointer font-semibold transition-transform duration-150 ease-in-out hover:scale-[1.03] focus-visible:scale-[1.03]"
       onClick={onArtistSelect}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {

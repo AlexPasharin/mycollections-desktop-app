@@ -9,6 +9,8 @@ type UseFetchOptions<U> = {
   /** An error message to log to the console if the fetch fails. */
   errorMessage?: string;
 
+  /** Called synchronously right before each fetch starts. */
+  onStart?: () => void;
   onSuccess?: (data: U) => void;
   onError?: (error: unknown) => void;
   onFinally?: () => void;
@@ -21,6 +23,7 @@ const useFetch = <TArgs extends readonly unknown[], U>(
     skip,
     clearOnSkip = true,
     errorMessage,
+    onStart,
     onSuccess,
     onError,
     onFinally,
@@ -35,17 +38,27 @@ const useFetch = <TArgs extends readonly unknown[], U>(
 
   const runFetch = useEffectEvent((...callArgs: TArgs) => fetcher(...callArgs));
 
+  const handleStart = useEffectEvent(() => {
+    onStart?.();
+  });
+
   const handleSuccess = useEffectEvent((result: U) => {
     onSuccess?.(result);
   });
 
-  const handleError = useEffectEvent((fetchError: unknown) => {
-    onError?.(fetchError);
+  const handleError = useEffectEvent(
+    (fetchError: unknown, isCancelled: boolean) => {
+      // Cancelled fetches are still logged, but their error is not reported.
+      if (!isCancelled) {
+        setError(fetchError);
+        onError?.(fetchError);
+      }
 
-    if (errorMessage) {
-      console.error(errorMessage, fetchError);
-    }
-  });
+      if (errorMessage) {
+        console.error(errorMessage, fetchError);
+      }
+    },
+  );
 
   const handleFinally = useEffectEvent(() => {
     onFinally?.();
@@ -54,6 +67,9 @@ const useFetch = <TArgs extends readonly unknown[], U>(
   useEffect(() => {
     if (skip) {
       if (clearOnSkip) {
+        // Invalidate any in-flight request so its result can't repopulate the
+        // state that is being cleared (`isLoading` is reset right below).
+        fetchTokenRef.current += 1;
         setData(null);
         setError(null);
         setIsLoading(false);
@@ -66,23 +82,22 @@ const useFetch = <TArgs extends readonly unknown[], U>(
 
     setIsLoading(true);
     setError(null);
+    handleStart();
+
+    const isCancelled = () => fetchTokenRef.current !== token;
 
     runFetch(...stableArgs)
       .then((result) => {
-        if (fetchTokenRef.current === token) {
+        if (!isCancelled()) {
           setData(result);
           handleSuccess(result);
         }
       })
       .catch((fetchError: unknown) => {
-        if (fetchTokenRef.current === token) {
-          setError(fetchError);
-        }
-
-        handleError(fetchError);
+        handleError(fetchError, isCancelled());
       })
       .finally(() => {
-        if (fetchTokenRef.current === token) {
+        if (!isCancelled()) {
           setIsLoading(false);
           handleFinally();
         }

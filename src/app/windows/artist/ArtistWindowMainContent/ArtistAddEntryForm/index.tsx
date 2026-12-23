@@ -100,6 +100,9 @@ const ArtistAddEntryForm: FC<ArtistAddEntryFormProps> = ({
       tagsLoadFailed={tagsLoadFailed}
       api={{
         fetchEntryTypes: api.fetchEntryTypes,
+        queryArtists: api.queryArtists,
+        getArtistById: api.getArtistById,
+        openNewArtistWindow: api.openNewArtistWindow,
         createMusicalEntry: api.createMusicalEntry,
       }}
       restoredState={createEntryDraftRef.current}

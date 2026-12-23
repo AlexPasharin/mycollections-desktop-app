@@ -511,6 +511,9 @@ const Entry: FC<EntryProps> = ({ entry, primaryDbSource, onEntryUpdated }) => {
                     tags={tags}
                     api={{
                       fetchEntryTypes: api.fetchEntryTypes,
+                      queryArtists: api.queryArtists,
+                      getArtistById: api.getArtistById,
+                      openNewArtistWindow: api.openNewArtistWindow,
                       getEntryReleaseTagIds: api.getEntryReleaseTagIds,
                       updateMusicalEntry: api.updateMusicalEntry,
                     }}

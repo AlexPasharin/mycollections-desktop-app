@@ -7,6 +7,7 @@ import {
   toReleaseMatrixRunoutJson,
 } from "../upsertReleaseFormUtils/toUpsertMusicalReleaseInput";
 
+import ArtistsPreview from "@/app/components/ArtistsPreview";
 import FormPreviewField, {
   JsonField,
 } from "@/app/components/Form/FormPreviewField";
@@ -95,24 +96,7 @@ const UpsertReleaseFormPreview: FC<UpsertReleaseFormPreviewProps> = ({
       <FormPreviewField label="Tags">
         {selectedTagNames.join(", ")}
       </FormPreviewField>
-      <FormPreviewField label="Special artists">
-        {formState.specialArtists.length > 0 && (
-          <ul className={listClassName}>
-            {formState.specialArtists.map((row) => {
-              const altNameId = nullIfEmpty(row.entryArtistAltNameId.trim());
-              const mainLabel = row.isMainArtist ? " (main)" : "";
-
-              return (
-                <li key={row.id}>
-                  {row.artistId.trim()}
-                  {altNameId !== null && ` — alt name ${altNameId}`}
-                  {mainLabel}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </FormPreviewField>
+      <ArtistsPreview label="Special artists" rows={formState.specialArtists} />
       <FormPreviewField label="Related releases">
         {relatedReleases.length > 0 && (
           <ul className={listClassName}>

@@ -18,6 +18,8 @@ import {
   DELETE_RELEASE,
   OPEN_ENTRY_WINDOW,
   OPEN_ARTIST_WINDOW,
+  QUERY_ARTIST,
+  GET_ARTIST_BY_ID,
 } from "@/appConstants/ipcEvents";
 import type { DbSource } from "@/db/db-source";
 import type {
@@ -32,6 +34,10 @@ import type {
 } from "@/types/releases";
 
 const api = {
+  queryArtists: (query: string, dbSource: DbSource) =>
+    ipcRenderer.invoke(QUERY_ARTIST, query, dbSource),
+  getArtistById: (artistId: string, dbSource: DbSource) =>
+    ipcRenderer.invoke(GET_ARTIST_BY_ID, artistId, dbSource),
   fetchCountries: (dbSource: DbSource) =>
     ipcRenderer.invoke(FETCH_COUNTRIES, dbSource),
   fetchLabels: (dbSource: DbSource) =>

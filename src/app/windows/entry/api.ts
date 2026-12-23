@@ -1,3 +1,4 @@
+import type { GetArtistById, QueryArtist } from "@/types/artists";
 import type { FetchCountries } from "@/types/countries";
 import type {
   CreateArtistWindowParams,
@@ -19,6 +20,8 @@ import type {
 import type { FetchTags } from "@/types/tags";
 
 export type API = {
+  queryArtists: QueryArtist;
+  getArtistById: GetArtistById;
   fetchCountries: FetchCountries;
   fetchLabels: FetchLabels;
   fetchReleasesFormats: FetchReleasesFormats;

@@ -1,11 +1,11 @@
 import { useState, type FC } from "react";
 
 import AllArtistsList from "./AllArtistsList";
-import ArtistQuery from "./ArtistQuery";
 import CreateArtist from "./CreateArtist";
 
 import api from "../api";
 
+import ArtistSearch from "@/app/components/ArtistSearch";
 import DbSourceSelect from "@/app/components/DbSourceSelect";
 import EntriesSearch from "@/app/components/EntriesSearch";
 import Tabs from "@/app/components/Tabs";
@@ -75,7 +75,15 @@ const MainWindowWrapper: FC = () => {
             tabId: QUERY_TAB_ID,
             panelId: QUERY_PANEL_ID,
             label: "Find artist",
-            children: <ArtistQuery dbSource={dbSource} />,
+            children: (
+              <ArtistSearch
+                dbSource={dbSource}
+                queryArtists={api.queryArtists}
+                onSelect={({ artistId }) => {
+                  api.openNewArtistWindow({ artistId, source: dbSource });
+                }}
+              />
+            ),
           },
           {
             id: "findEntry",

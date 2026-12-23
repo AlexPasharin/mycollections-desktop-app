@@ -40,6 +40,10 @@ export const validateArtistAssociationRows = (
       });
     }
 
+    errors.push(
+      ...validateArtistLookup(row, trimmedArtistId, trimmedAltNameId),
+    );
+
     validatedRows.push({
       ...row,
       artistId: trimmedArtistId,
@@ -71,4 +75,39 @@ export const validateArtistAssociationRows = (
   }
 
   return { validatedRows, errors, notifications };
+};
+
+const validateArtistLookup = (
+  { id, lookup }: UpsertArtistRow,
+  trimmedArtistId: string,
+  trimmedAltNameId: string,
+): FormFeedbackMessages => {
+  if (!isValidUuid(trimmedArtistId)) {
+    return [];
+  }
+
+  switch (lookup.status) {
+    case "notFound":
+      return [{ message: "Artist not found.", sources: [id, "artistId"] }];
+    case "error":
+      return [
+        { message: "Could not verify the artist.", sources: [id, "artistId"] },
+      ];
+    case "found":
+      return trimmedAltNameId !== "" &&
+        isValidUuid(trimmedAltNameId) &&
+        !lookup.altNames.some(({ nameId }) => nameId === trimmedAltNameId)
+        ? [
+            {
+              message: "Alternative name does not belong to this artist.",
+              sources: [id, "entryArtistAltNameId"],
+            },
+          ]
+        : [];
+
+    // A lookup in progress is not an error: forms block submission meanwhile.
+    case "loading":
+    case "idle":
+      return [];
+  }
 };
