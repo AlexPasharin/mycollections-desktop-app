@@ -45,8 +45,6 @@ const ArtistSearch: FC<ArtistSearchProps> = ({
   });
 
   return (
-    // Styles are set explicitly so the look doesn't depend on the parent
-    // (e.g. inherited `list-style`, `font-size` or flex stretching).
     <div className="flex flex-col items-start gap-4 text-base font-normal text-primary">
       <input
         value={inputValue}
