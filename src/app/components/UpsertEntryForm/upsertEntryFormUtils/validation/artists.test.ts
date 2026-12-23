@@ -13,6 +13,7 @@ const artistRow = (
   artistId,
   entryArtistAltNameId,
   isMainArtist,
+  lookup: { status: "idle" },
 });
 
 const validateRows = (rows: UpsertArtistRow[]) =>
@@ -118,5 +119,73 @@ describe("validateArtists", () => {
         sources: ["row-1", "row-2", "artistId"],
       },
     ]);
+  });
+
+  describe("artist lookup", () => {
+    const withLookup = (
+      lookup: UpsertArtistRow["lookup"],
+      altNameIdValue = "",
+    ): UpsertArtistRow => ({
+      ...artistRow("row-1", artistId, altNameIdValue),
+      lookup,
+    });
+
+    it("reports an artist that was not found", () => {
+      const result = validateRows([withLookup({ status: "notFound" })]);
+
+      expect(result.validatedValue).toBeUndefined();
+      expect(result.errors).toEqual([
+        { message: "Artist not found.", sources: ["row-1", "artistId"] },
+      ]);
+    });
+
+    it("reports a failed lookup", () => {
+      const result = validateRows([withLookup({ status: "error" })]);
+
+      expect(result.validatedValue).toBeUndefined();
+    });
+
+    it("does not report a lookup in progress", () => {
+      const result = validateRows([withLookup({ status: "loading" })]);
+
+      expect(result.validatedValue).toHaveLength(1);
+    });
+
+    it("rejects an alt name that is not one of the artist's alt names", () => {
+      const result = validateRows([
+        withLookup(
+          {
+            status: "found",
+            name: "Artist",
+            sortKey: "Artist",
+            altNames: [{ nameId: otherAltNameId, name: "Other" }],
+          },
+          altNameId,
+        ),
+      ]);
+
+      expect(result.errors).toEqual([
+        {
+          message: "Alternative name does not belong to this artist.",
+          sources: ["row-1", "entryArtistAltNameId"],
+        },
+      ]);
+    });
+
+    it("accepts a found artist with one of its alt names", () => {
+      const result = validateRows([
+        withLookup(
+          {
+            status: "found",
+            name: "Artist",
+            sortKey: "Artist",
+            altNames: [{ nameId: altNameId, name: "Alt" }],
+          },
+          altNameId,
+        ),
+      ]);
+
+      expect(result.validatedValue).toHaveLength(1);
+    });
   });
 });

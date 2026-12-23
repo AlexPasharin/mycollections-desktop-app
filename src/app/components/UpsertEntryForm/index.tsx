@@ -24,7 +24,12 @@ type UpsertEntryFormWrapperSharedProps = {
 
 export type UpsertEntryFormWrapperUpdateProps = Omit<
   UpsertEntryFormUpdateProps,
-  "tags" | "allEntryTypes" | "updateMusicalEntry"
+  | "tags"
+  | "allEntryTypes"
+  | "updateMusicalEntry"
+  | "queryArtists"
+  | "getArtistById"
+  | "openNewArtistWindow"
 > &
   UpsertEntryFormWrapperSharedProps & {
     api: UpsertEntryFormUpdateApi;
@@ -32,7 +37,12 @@ export type UpsertEntryFormWrapperUpdateProps = Omit<
 
 export type UpsertEntryFormWrapperCreateProps = Omit<
   UpsertEntryFormCreateProps,
-  "tags" | "allEntryTypes" | "createMusicalEntry"
+  | "tags"
+  | "allEntryTypes"
+  | "createMusicalEntry"
+  | "queryArtists"
+  | "getArtistById"
+  | "openNewArtistWindow"
 > &
   UpsertEntryFormWrapperSharedProps & {
     api: UpsertEntryFormCreateApi;
@@ -121,6 +131,9 @@ const UpsertEntryFormWrapper: FC<UpsertEntryFormWrapperProps> = ({
     primaryDbSource,
     tags: filteredTags,
     allEntryTypes,
+    queryArtists: api.queryArtists,
+    getArtistById: api.getArtistById,
+    openNewArtistWindow: api.openNewArtistWindow,
   };
 
   const childProps =

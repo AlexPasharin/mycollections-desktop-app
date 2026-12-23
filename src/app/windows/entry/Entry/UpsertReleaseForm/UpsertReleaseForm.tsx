@@ -50,6 +50,7 @@ import NotificationMessages from "@/app/components/NotificationMessages";
 import UpsertArtistsSection from "@/app/components/UpsertArtistsSection";
 import {
   defaultArtistRow,
+  hasPendingArtistLookup,
   type UpsertArtistRow,
 } from "@/app/components/UpsertArtistsSection/upsertArtistRow";
 import api from "@/app/windows/entry/api";
@@ -148,6 +149,10 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
     resetFormState,
     toInitialFormStateValue,
   } = useFormState({ initialValue: initialFormState });
+
+  const isArtistLookupPending = hasPendingArtistLookup(
+    formState.specialArtists.value,
+  );
 
   const discardChanges = () => {
     resetFormState(
@@ -279,10 +284,14 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
   };
 
   const addSpecialArtistRow = () => {
+    const row = defaultArtistRow();
+
     setFieldValue("specialArtists", (prev) => [
       ...prev.specialArtists.value,
-      defaultArtistRow(),
+      row,
     ]);
+
+    return row.id;
   };
 
   const removeSpecialArtistRow = (rowId: string) => {
@@ -428,7 +437,7 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (isSubmitting) {
+    if (isSubmitting || isArtistLookupPending) {
       return;
     }
 
@@ -628,6 +637,10 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
         <UpsertArtistsSection
           heading="Special artists"
           idPrefix="upsert-release-special-artist"
+          dbSource={primaryDbSource}
+          queryArtists={api.queryArtists}
+          getArtistById={api.getArtistById}
+          openNewArtistWindow={api.openNewArtistWindow}
           notificationsId="upsert-release-special-artists-notifications"
           artists={formState.specialArtists.value}
           errors={formState.specialArtists.errors}
@@ -926,6 +939,7 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
           </button>
           <button
             type="submit"
+            disabled={isArtistLookupPending}
             className="cursor-pointer rounded-md border border-[#154f96] bg-[#1a5fb4] px-[0.9rem] py-[0.35rem] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a5fb4] hover:enabled:bg-[#154f96] disabled:cursor-not-allowed disabled:border-[#bcbcbc] disabled:bg-[#d6d6d6] disabled:text-[#6b6b6b]"
             onMouseDown={(e) => e.preventDefault()}
           >

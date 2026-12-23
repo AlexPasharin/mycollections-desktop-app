@@ -32,12 +32,15 @@ import NotificationMessages from "@/app/components/NotificationMessages";
 import UpsertArtistsSection from "@/app/components/UpsertArtistsSection";
 import {
   defaultArtistRow,
+  hasPendingArtistLookup,
   type UpsertArtistRow,
 } from "@/app/components/UpsertArtistsSection/upsertArtistRow";
 import type { DbSource } from "@/db/db-source";
 import { ALL_DB_SOURCES, dbSourceLabel } from "@/db/db-source-options";
 import useFormState from "@/hooks/useFormState";
+import type { GetArtistById, QueryArtist } from "@/types/artists";
 import type {
+  CreateArtistWindowParams,
   CreateMusicalEntry,
   CreateMusicalEntryInput,
   EntryByIdResult,
@@ -53,6 +56,9 @@ import { getNextOrderNumber } from "@/utils/relatedItems";
 
 type UpsertEntryFormSharedProps = {
   primaryDbSource: DbSource;
+  queryArtists: QueryArtist;
+  getArtistById: GetArtistById;
+  openNewArtistWindow: (params: CreateArtistWindowParams) => void;
   tags: TagListItem[];
   allEntryTypes: EntryTypeListItem[];
   restoredState?: UpsertEntryFormPersistedState | null;
@@ -93,6 +99,9 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
   const {
     mode,
     primaryDbSource,
+    queryArtists,
+    getArtistById,
+    openNewArtistWindow,
     onEntrySaved,
     tags,
     allEntryTypes,
@@ -134,6 +143,7 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
     useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isArtistLookupPending = hasPendingArtistLookup(formState.artists.value);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const [checkedDbSources, setCheckedDbSources] = useState<
     ReadonlySet<DbSource>
@@ -219,10 +229,11 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
   };
 
   const addArtistRow = () => {
-    setFieldValue("artists", (prev) => [
-      ...prev.artists.value,
-      defaultArtistRow(),
-    ]);
+    const row = defaultArtistRow();
+
+    setFieldValue("artists", (prev) => [...prev.artists.value, row]);
+
+    return row.id;
   };
 
   const removeArtistRow = (rowId: string) => {
@@ -280,7 +291,7 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (isSubmitting) {
+    if (isSubmitting || isArtistLookupPending) {
       return;
     }
 
@@ -437,6 +448,12 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
         <UpsertArtistsSection
           heading="Artists"
           idPrefix="upsert-entry-artist"
+          isFirstRowRemovable={false}
+          dbSource={primaryDbSource}
+          queryArtists={queryArtists}
+          getArtistById={getArtistById}
+          openNewArtistWindow={openNewArtistWindow}
+          currentArtistId={artistId}
           notificationsId="upsert-entry-artists-notifications"
           artists={formState.artists.value}
           errors={formState.artists.errors}
@@ -642,6 +659,7 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
           </button>
           <button
             type="submit"
+            disabled={isArtistLookupPending}
             className="cursor-pointer rounded-md border border-[#154f96] bg-[#1a5fb4] px-[0.9rem] py-[0.35rem] font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a5fb4] hover:enabled:bg-[#154f96] disabled:cursor-not-allowed disabled:border-[#bcbcbc] disabled:bg-[#d6d6d6] disabled:text-[#6b6b6b]"
             onMouseDown={(e) => e.preventDefault()}
           >

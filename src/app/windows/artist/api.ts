@@ -1,4 +1,4 @@
-import type { GetArtistById, UpdateArtist } from "@/types/artists";
+import type { GetArtistById, QueryArtist, UpdateArtist } from "@/types/artists";
 import type {
   FetchArtistEntriesGroupedByType,
   FetchArtistEntriesOfType,
@@ -12,6 +12,7 @@ import type { FetchTags } from "@/types/tags";
 
 export type API = {
   getArtistById: GetArtistById;
+  queryArtists: QueryArtist;
   updateArtist: UpdateArtist;
   searchEntries: SearchEntries;
   fetchArtistEntriesGroupedByType: FetchArtistEntriesGroupedByType;

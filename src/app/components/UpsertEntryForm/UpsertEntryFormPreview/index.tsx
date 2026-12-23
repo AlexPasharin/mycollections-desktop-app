@@ -2,6 +2,7 @@ import type { FC } from "react";
 
 import type { ValidatedUpsertEntryFormDraft } from "../upsertEntryFormUtils/formValues";
 
+import ArtistsPreview from "@/app/components/ArtistsPreview";
 import EntryDiscogsUrlLinks from "@/app/components/EntryDiscogsUrlLinks";
 import FormPreviewField, {
   FormPreviewBlockField,
@@ -49,26 +50,7 @@ const UpsertEntryFormPreview: FC<UpsertEntryFormPreviewProps> = ({
   return (
     <div className="flex flex-col gap-[0.45rem] text-[0.92em]">
       <FormPreviewField label="Main name">{form.mainName}</FormPreviewField>
-      <FormPreviewBlockField label="Artists">
-        {form.artists.length === 0 ? (
-          <p className="whitespace-pre-wrap">{orPlaceholder(null)}</p>
-        ) : (
-          <ul className="mt-[0.2rem] pl-[1.1rem]">
-            {form.artists.map((row) => {
-              const altNameId = nullIfEmpty(row.entryArtistAltNameId.trim());
-              const mainLabel = row.isMainArtist ? " (main)" : "";
-
-              return (
-                <li key={row.id}>
-                  {orPlaceholder(row.artistId.trim())}
-                  {altNameId !== null && ` — alt name ${altNameId}`}
-                  {mainLabel}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </FormPreviewBlockField>
+      <ArtistsPreview label="Artists" rows={form.artists} />
       <FormPreviewField label="Original release date">
         {orPlaceholder(originalReleaseDate)}
       </FormPreviewField>

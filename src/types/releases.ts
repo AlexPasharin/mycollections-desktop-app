@@ -76,6 +76,9 @@ export type ReleaseSpecialArtistItem = {
 
   /** Release-specific artist's alternative name when set, otherwise the artist's main name. */
   artistName: string;
+
+  /** Artist's name for sorting when set, otherwise the artist's main name. */
+  artistSortKey: string;
 };
 
 export type ReleaseByIdResult = Omit<
