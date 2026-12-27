@@ -92,9 +92,10 @@ model Label {
 }
 
 model ReleaseSpecialArtist {
-  id        String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  releaseId String @map("release_id") @db.Uuid
-  artistId  String @map("artist_id") @db.Uuid
+  id                String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  releaseId         String  @map("release_id") @db.Uuid
+  artistId          String  @map("artist_id") @db.Uuid
+  artistNotIncluded Boolean @map("artist_not_included") @default(false) // means that artist is marked as one of release's entries but does not feature on this release
 
   release MusicalRelease @relation(fields: [releaseId], references: [id])
   artist  Artist         @relation(fields: [artistId], references: [id])
