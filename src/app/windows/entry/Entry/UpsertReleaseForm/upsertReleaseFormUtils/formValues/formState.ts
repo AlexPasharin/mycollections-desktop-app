@@ -21,8 +21,8 @@ import {
   type ValidUpsertReleaseFormRelatedReleaseRow,
   relatedReleasesToFormValue,
 } from "./relatedReleases";
+import { releaseArtistsFormValue } from "./releaseArtists";
 import { releaseDateToFormValue } from "./releaseDate";
-import { specialArtistsToFormValue } from "./specialArtists";
 
 import type { UpsertReleaseFormTabMode } from "../../../types";
 import {
@@ -32,7 +32,7 @@ import {
   validateReleaseFormats,
   validateReleaseMatrixRunout,
   validateRelatedReleases,
-  validateSpecialArtists,
+  validateReleaseArtists,
 } from "../validation";
 
 import type { GeneralizedDateFormInputValue } from "@/app/components/GeneralizedDateFormInput";
@@ -63,7 +63,7 @@ export type UpsertReleaseFormDraft = {
   relationToQueen: string;
   comment: string;
   conditionProblems: string;
-  specialArtists: UpsertArtistRow[];
+  releaseArtists: UpsertArtistRow[];
   relatedReleases: UpsertReleaseFormRelatedReleaseRow[];
 };
 
@@ -174,9 +174,9 @@ export const initialUpsertReleaseFormStateValue = ({
     validationFn: (state) =>
       validateOptionalTrimmedText(state.conditionProblems.value),
   },
-  specialArtists: {
-    value: specialArtistsToFormValue(releaseBlueprint?.specialArtists),
-    validationFn: validateSpecialArtists,
+  releaseArtists: {
+    value: releaseArtistsFormValue(entry, releaseBlueprint),
+    validationFn: validateReleaseArtists,
   },
   relatedReleases: {
     value:

@@ -1,4 +1,5 @@
 import { insertReleaseRelatedReleases } from "./relatedReleases";
+import { insertReleaseSpecialArtists } from "./releaseSpecialArtists";
 
 import { applyWithNotificationsFor } from "../client/kysely";
 import { toJsonbParam } from "../utils";
@@ -39,22 +40,7 @@ export const createMusicalRelease: CreateMusicalRelease = async (
           .execute();
       }
 
-      if (specialArtists.length > 0) {
-        await trx
-          .insertInto("musicalReleaseSpecialArtists")
-          .values(
-            specialArtists.map(
-              ({ artistId, entryArtistAltNameId, isReleasesMainArtist }) => ({
-                releaseId,
-                artistId,
-                entryArtistNameId: entryArtistAltNameId,
-                isReleasesMainArtist,
-              }),
-            ),
-          )
-          .execute();
-      }
-
+      await insertReleaseSpecialArtists(trx, releaseId, specialArtists);
       await insertReleaseRelatedReleases(trx, releaseId, relatedReleases);
 
       return { releaseId };

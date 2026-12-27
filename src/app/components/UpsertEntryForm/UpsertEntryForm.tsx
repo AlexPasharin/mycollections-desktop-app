@@ -461,7 +461,6 @@ const UpsertEntryForm: FC<UpsertEntryFormProps> = (props) => {
         <UpsertArtistsSection
           heading="Artists"
           idPrefix="upsert-entry-artist"
-          isFirstRowRemovable={false}
           dbSource={primaryDbSource}
           queryArtists={queryArtists}
           getArtistById={getArtistById}

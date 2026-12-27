@@ -41,12 +41,6 @@ export type EntrySearchResult = {
   artists: EntrySearchResultArtist[];
 };
 
-/** Artist of an entry as returned by `getEntryById`. */
-export type EntryByIdArtist = EntryArtistInfo & {
-  /** Artist's name for sorting when set, otherwise the artist's main name. */
-  artistSortKey: string;
-};
-
 export type EntryArtistInfo = {
   artistId: string;
   isEntriesMainArtist: boolean | null;
@@ -54,6 +48,12 @@ export type EntryArtistInfo = {
   /** Entry-specific artist's alternative name when set, otherwise the artist's main name. */
   artistName: string;
   entryArtistAltNameId: string | null; // id of artist's alt name DB record
+};
+
+/** Artist of an entry as returned by `getEntryById`. */
+export type EntryByIdArtist = EntryArtistInfo & {
+  /** Artist's name for sorting when set, otherwise the artist's main name. */
+  artistSortKey: string;
 };
 
 export type EntryAltNameInfo = {

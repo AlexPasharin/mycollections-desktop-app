@@ -70,6 +70,7 @@ const release: ReleaseByIdResult = {
       isReleasesMainArtist: true,
       artistName: "Special Artist",
       artistSortKey: "Special Artist",
+      artistNotIncluded: false,
     },
   ],
   parentReleases: [
@@ -131,7 +132,7 @@ describe("initialUpsertReleaseFormStateValue", () => {
       value: formatJson(release.matrixRunout),
       treatAsText: false,
     });
-    expect(draft.specialArtists.value).toEqual([
+    expect(draft.releaseArtists.value).toEqual([
       expect.objectContaining({
         artistId: "artist-special-1",
         entryArtistAltNameId: "alt-artist-1",

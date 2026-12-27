@@ -1,4 +1,5 @@
 import type { ArtistAltNameInfo } from "@/types/artists";
+import { compareArtistsForDisplay } from "@/utils/artist";
 import { withNewId } from "@/utils/id";
 
 /** Result of looking up the row's artist by its ID. Not submitted anywhere. */
@@ -68,27 +69,11 @@ export const describeArtistRow = ({
   };
 };
 
-type ArtistSortable = { isMainArtist: boolean; sortKey: string };
-
-/** Orders main artists first, then by sorting name (falling back to name). */
-export const compareArtistsForDisplay = (
-  a: ArtistSortable,
-  b: ArtistSortable,
-): number => {
-  if (a.isMainArtist !== b.isMainArtist) {
-    return a.isMainArtist ? -1 : 1;
-  }
-
-  return a.sortKey.localeCompare(b.sortKey, undefined, {
-    sensitivity: "base",
-  });
-};
-
 /** Returns the rows ordered for display; rows that aren't found sort by ID. */
 export const sortArtistRowsForDisplay = (
   rows: UpsertArtistRow[],
 ): UpsertArtistRow[] => {
-  const toSortable = (row: UpsertArtistRow): ArtistSortable => ({
+  const toSortable = (row: UpsertArtistRow) => ({
     isMainArtist: row.isMainArtist,
     sortKey: row.lookup.status === "found" ? row.lookup.sortKey : row.artistId,
   });

@@ -29,8 +29,6 @@ type UpsertArtistsSectionProps = {
   listAriaLabel?: string;
   idPrefix: string;
 
-  /** Whether the first row can be removed. Defaults to true. */
-  isFirstRowRemovable?: boolean;
   dbSource: DbSource;
   queryArtists: QueryArtist;
   getArtistById: GetArtistById;
@@ -64,7 +62,6 @@ const UpsertArtistsSection: FC<UpsertArtistsSectionProps> = ({
   heading,
   listAriaLabel = heading,
   idPrefix,
-  isFirstRowRemovable = true,
   dbSource,
   queryArtists,
   getArtistById,
@@ -97,7 +94,6 @@ const UpsertArtistsSection: FC<UpsertArtistsSectionProps> = ({
               key={row.id}
               row={row}
               index={index}
-              isRemovable={isFirstRowRemovable || index > 0}
               autoFocusSearch={row.id === focusSearchRowId}
               idPrefix={idPrefix}
               dbSource={dbSource}
@@ -150,14 +146,12 @@ type UpsertArtistRowItemProps = Pick<
 > & {
   row: UpsertArtistRow;
   index: number;
-  isRemovable: boolean;
   autoFocusSearch: boolean;
 };
 
 const UpsertArtistRowItem: FC<UpsertArtistRowItemProps> = ({
   row,
   index,
-  isRemovable,
   autoFocusSearch,
   idPrefix,
   dbSource,
@@ -219,19 +213,17 @@ const UpsertArtistRowItem: FC<UpsertArtistRowItemProps> = ({
 
   return (
     <li className="relative flex list-none flex-col gap-[0.55rem] rounded-lg border border-black/15 bg-[#fafafa] py-2.5 pr-9 pl-3">
-      {isRemovable && (
-        <button
-          type="button"
-          className="absolute top-1.5 right-2 cursor-pointer border-none bg-transparent p-1 text-lg leading-none font-bold text-red-600 hover:text-red-800"
-          aria-label={removeAriaLabel}
-          title="Remove artist"
-          onClick={() => {
-            onRemoveRow(row.id);
-          }}
-        >
-          ✕
-        </button>
-      )}
+      <button
+        type="button"
+        className="absolute top-1.5 right-2 cursor-pointer border-none bg-transparent p-1 text-lg leading-none font-bold text-red-600 hover:text-red-800"
+        aria-label={removeAriaLabel}
+        title="Remove artist"
+        onClick={() => {
+          onRemoveRow(row.id);
+        }}
+      >
+        ✕
+      </button>
 
       <ArtistSummary
         lookup={lookup}

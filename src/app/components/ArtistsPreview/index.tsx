@@ -24,8 +24,11 @@ const ArtistsPreview: FC<ArtistsPreviewProps> = ({ label, rows }) => (
 
           return (
             <li key={row.id}>
-              {artist}
-              {altName !== null && ` (as "${altName}")`}
+              <span className={row.isMainArtist ? "font-bold" : ""}>
+                {artist}
+                {altName !== null && ` (as "${altName}")`}
+              </span>
+
               {row.isMainArtist && " (main)"}
             </li>
           );

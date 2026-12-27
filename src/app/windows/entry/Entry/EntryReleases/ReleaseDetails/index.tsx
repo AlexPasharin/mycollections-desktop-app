@@ -16,6 +16,7 @@ import type { EntryByIdResult } from "@/types/entries";
 import type { RelatedReleaseItem, ReleaseByIdResult } from "@/types/releases";
 import { formatEntryArtistsLabel } from "@/utils/artist";
 import { formatGeneralizedDate } from "@/utils/date";
+import { getReleaseArtists } from "@/utils/releases";
 
 type ReleaseDetailsProps = {
   entry: EntryByIdResult;
@@ -54,10 +55,11 @@ const ReleaseDetails: FC<ReleaseDetailsProps> = ({
     conditionProblems,
     partOfQueenCollection,
     relationToQueen,
-    specialArtists,
     parentReleases,
     childReleases,
   } = release;
+
+  const artists = getReleaseArtists(entry, release);
 
   return (
     <div className="pt-[0.65rem] text-[0.92em]">
@@ -79,15 +81,9 @@ const ReleaseDetails: FC<ReleaseDetailsProps> = ({
           {alternativeName.name}
         </DetailLabeledField>
       )}
-      {specialArtists.length > 0 && (
+      {artists.length > 0 && (
         <ArtistsAttribution
-          artists={specialArtists.map(
-            ({ artistId, artistName, isReleasesMainArtist }) => ({
-              artistId,
-              artistName,
-              isMainArtist: isReleasesMainArtist,
-            }),
-          )}
+          artists={artists}
           onOpenArtist={(artistId) => {
             api.openNewArtistWindow({
               artistId,

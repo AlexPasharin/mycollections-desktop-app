@@ -58,6 +58,7 @@ const UpsertReleaseFormPreview: FC<UpsertReleaseFormPreviewProps> = ({
       </FormPreviewField>
       <FormPreviewField label="Name">{formState.name.name}</FormPreviewField>
       <FormPreviewField label="Release date">{releaseDate}</FormPreviewField>
+      <ArtistsPreview label="Release artists" rows={formState.releaseArtists} />
       <FormPreviewField label="Discogs URL">
         {discogsUrl && (
           <a href={discogsUrl} target="_blank" rel="noreferrer">
@@ -96,7 +97,6 @@ const UpsertReleaseFormPreview: FC<UpsertReleaseFormPreviewProps> = ({
       <FormPreviewField label="Tags">
         {selectedTagNames.join(", ")}
       </FormPreviewField>
-      <ArtistsPreview label="Special artists" rows={formState.specialArtists} />
       <FormPreviewField label="Related releases">
         {relatedReleases.length > 0 && (
           <ul className={listClassName}>

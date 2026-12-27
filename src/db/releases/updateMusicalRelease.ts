@@ -2,6 +2,7 @@ import type { Insertable, Kysely } from "kysely";
 
 import { insertReleaseRelatedReleases } from "./relatedReleases";
 import { getReleaseById } from "./releaseById";
+import { insertReleaseSpecialArtists } from "./releaseSpecialArtists";
 
 import { applyWithNotificationsFor } from "../client/kysely";
 import { toJsonbParam } from "../utils";
@@ -107,23 +108,7 @@ const syncReleaseSpecialArtists = async (
     .where("releaseId", "=", releaseId)
     .execute();
 
-  if (specialArtists.length === 0) {
-    return;
-  }
-
-  await trx
-    .insertInto("musicalReleaseSpecialArtists")
-    .values(
-      specialArtists.map(
-        ({ artistId, entryArtistAltNameId, isReleasesMainArtist }) => ({
-          releaseId,
-          artistId,
-          entryArtistNameId: entryArtistAltNameId,
-          isReleasesMainArtist,
-        }),
-      ),
-    )
-    .execute();
+  await insertReleaseSpecialArtists(trx, releaseId, specialArtists);
 };
 
 const syncReleaseRelatedReleases = async (

@@ -24,3 +24,23 @@ export const formatEntryArtistsLabel = (
 
   return "(Unknown artist)";
 };
+
+type ArtistSortable = {
+  isMainArtist?: boolean | null | undefined;
+  sortKey: string;
+};
+
+/** Orders main artists first, then by sorting name */
+
+export const compareArtistsForDisplay = (
+  a: ArtistSortable,
+  b: ArtistSortable,
+): number => {
+  if ((a.isMainArtist ?? false) !== (b.isMainArtist ?? false)) {
+    return a.isMainArtist ? -1 : 1;
+  }
+
+  return a.sortKey.localeCompare(b.sortKey, undefined, {
+    sensitivity: "base",
+  });
+};

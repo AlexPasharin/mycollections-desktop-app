@@ -151,7 +151,7 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
   } = useFormState({ initialValue: initialFormState });
 
   const isArtistLookupPending = hasPendingArtistLookup(
-    formState.specialArtists.value,
+    formState.releaseArtists.value,
   );
 
   const discardChanges = () => {
@@ -212,7 +212,7 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
     }
 
     if (isSpecialArtistsInputFieldKey(key)) {
-      clearFieldFeedback("specialArtists", key.specialArtistRowId);
+      clearFieldFeedback("releaseArtists", key.specialArtistRowId);
 
       return;
     }
@@ -286,8 +286,8 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
   const addSpecialArtistRow = () => {
     const row = defaultArtistRow();
 
-    setFieldValue("specialArtists", (prev) => [
-      ...prev.specialArtists.value,
+    setFieldValue("releaseArtists", (prev) => [
+      ...prev.releaseArtists.value,
       row,
     ]);
 
@@ -295,10 +295,10 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
   };
 
   const removeSpecialArtistRow = (rowId: string) => {
-    clearFieldFeedback("specialArtists", rowId);
+    clearFieldFeedback("releaseArtists", rowId);
 
-    setFieldValue("specialArtists", (prev) =>
-      prev.specialArtists.value.filter((row) => row.id !== rowId),
+    setFieldValue("releaseArtists", (prev) =>
+      prev.releaseArtists.value.filter((row) => row.id !== rowId),
     );
   };
 
@@ -306,8 +306,8 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
     rowId: string,
     patch: Partial<Omit<UpsertArtistRow, "id">>,
   ) => {
-    setFieldValue("specialArtists", (prev) =>
-      prev.specialArtists.value.map((row) =>
+    setFieldValue("releaseArtists", (prev) =>
+      prev.releaseArtists.value.map((row) =>
         row.id === rowId ? { ...row, ...patch } : row,
       ),
     );
@@ -635,21 +635,21 @@ const UpsertReleaseForm: FC<UpsertReleaseFormProps> = ({
         <FormSectionsDivider />
 
         <UpsertArtistsSection
-          heading="Special artists"
+          heading="Release artists"
           idPrefix="upsert-release-special-artist"
           dbSource={primaryDbSource}
           queryArtists={api.queryArtists}
           getArtistById={api.getArtistById}
           openNewArtistWindow={api.openNewArtistWindow}
           notificationsId="upsert-release-special-artists-notifications"
-          artists={formState.specialArtists.value}
-          errors={formState.specialArtists.errors}
-          notifications={formState.specialArtists.notifications}
+          artists={formState.releaseArtists.value}
+          errors={formState.releaseArtists.errors}
+          notifications={formState.releaseArtists.notifications}
           onUpdateArtistRow={updateSpecialArtistRow}
           onAddRow={addSpecialArtistRow}
           onRemoveRow={removeSpecialArtistRow}
           onFocus={(rowId) => onFocus({ specialArtistRowId: rowId })}
-          onBlur={() => onBlur("specialArtists")}
+          onBlur={() => onBlur("releaseArtists")}
         />
 
         <FormSectionsDivider />

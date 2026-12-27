@@ -7,7 +7,6 @@ import {
 
 import type { GeneralizedDateFormInputValue } from "@/app/components/GeneralizedDateFormInput";
 import {
-  compareArtistsForDisplay,
   newArtistRow,
   type UpsertArtistRow,
 } from "@/app/components/UpsertArtistsSection/upsertArtistRow";
@@ -22,6 +21,7 @@ import type {
   FormStateType,
 } from "@/types/form";
 import type { TagId } from "@/types/tags";
+import { compareArtistsForDisplay } from "@/utils/artist";
 import { withNewId } from "@/utils/id";
 import {
   validateOptionalTrimmedText,

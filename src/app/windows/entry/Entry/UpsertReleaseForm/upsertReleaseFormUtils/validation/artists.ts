@@ -6,13 +6,13 @@ import type {
 import type { FormValidationFn } from "@/types/form";
 import { validateArtistAssociationRows } from "@/validation";
 
-export const validateSpecialArtists: FormValidationFn<
+export const validateReleaseArtists: FormValidationFn<
   UpsertReleaseFormDraft,
   ValidatedUpsertReleaseFormDraft,
-  "specialArtists"
+  "releaseArtists"
 > = (state) => {
   const { validatedRows, errors, notifications } =
-    validateArtistAssociationRows(state.specialArtists.value);
+    validateArtistAssociationRows(state.releaseArtists.value);
 
   if (errors.length > 0) {
     return {
