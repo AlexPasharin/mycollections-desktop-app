@@ -149,6 +149,7 @@ const fetchReleaseSpecialArtists = (
       "musicalReleaseSpecialArtists.artistId",
       "musicalReleaseSpecialArtists.entryArtistNameId as entryArtistAltNameId",
       "musicalReleaseSpecialArtists.isReleasesMainArtist",
+      "musicalReleaseSpecialArtists.artistNotIncluded",
       sql<string>`coalesce(${sql.ref("alternativeArtistNames.name")}, ${sql.ref("artists.name")})`.as(
         "artistName",
       ),

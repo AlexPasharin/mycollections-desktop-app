@@ -4,20 +4,23 @@ import api from "../../api";
 
 import ArtistsAttribution from "@/app/components/ArtistsAttribution";
 import type { DbSource } from "@/db/db-source";
-import type { EntryArtistInfo } from "@/types/entries";
+import type { EntryByIdArtist } from "@/types/entries";
 
 type EntryArtistsProps = {
-  artists: EntryArtistInfo[];
+  artists: EntryByIdArtist[];
   primaryDbSource: DbSource;
 };
 
 const EntryArtists: FC<EntryArtistsProps> = ({ artists, primaryDbSource }) => (
   <ArtistsAttribution
-    artists={artists.map(({ artistId, artistName, isEntriesMainArtist }) => ({
-      artistId,
-      artistName,
-      isMainArtist: isEntriesMainArtist,
-    }))}
+    artists={artists.map(
+      ({ artistId, artistName, isEntriesMainArtist, artistSortKey }) => ({
+        artistId,
+        artistName,
+        isMainArtist: isEntriesMainArtist,
+        artistSortKey,
+      }),
+    )}
     onOpenArtist={(artistId) => {
       api.openNewArtistWindow({
         artistId,
