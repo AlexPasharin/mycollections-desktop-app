@@ -18,7 +18,7 @@ const EntryArtists: FC<EntryArtistsProps> = ({ artists, primaryDbSource }) => (
         artistId,
         artistName,
         isMainArtist: isEntriesMainArtist,
-        artistSortKey,
+        sortKey: artistSortKey,
       }),
     )}
     onOpenArtist={(artistId) => {

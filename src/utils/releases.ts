@@ -1,20 +1,20 @@
 import type { EntryByIdResult } from "@/types/entries";
 import type { ReleaseByIdResult } from "@/types/releases";
 
-type ReleaseArtist = {
+export type ReleaseArtist = {
   artistId: string;
   entryArtistAltNameId: string | null;
   artistName: string;
   isMainArtist: boolean | null | undefined;
-  artistSortKey: string;
+  sortKey: string;
 };
 
-export const releaseArtists = (
-  release: ReleaseByIdResult,
+export const getReleaseArtists = (
   entry: EntryByIdResult,
+  release?: ReleaseByIdResult,
 ) => {
   const entryArtists = entry.artists;
-  const releaseSpecialArtists = release.specialArtists;
+  const releaseSpecialArtists = release?.specialArtists ?? [];
 
   const specialArtistsIncludedMap = new Map(
     releaseSpecialArtists
@@ -44,7 +44,7 @@ export const releaseArtists = (
         artistName: asSpecialArtist?.artistName ?? a.artistName,
         isMainArtist:
           asSpecialArtist?.isReleasesMainArtist ?? a.isEntriesMainArtist,
-        artistSortKey: asSpecialArtist?.artistSortKey ?? a.artistSortKey,
+        sortKey: asSpecialArtist?.artistSortKey ?? a.artistSortKey,
       });
     }
   });
@@ -62,7 +62,7 @@ export const releaseArtists = (
       entryArtistAltNameId,
       artistName,
       isMainArtist: isReleasesMainArtist,
-      artistSortKey,
+      sortKey: artistSortKey,
     });
   }
 

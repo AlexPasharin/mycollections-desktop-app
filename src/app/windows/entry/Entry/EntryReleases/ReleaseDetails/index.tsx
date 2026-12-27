@@ -16,7 +16,7 @@ import type { EntryByIdResult } from "@/types/entries";
 import type { RelatedReleaseItem, ReleaseByIdResult } from "@/types/releases";
 import { formatEntryArtistsLabel } from "@/utils/artist";
 import { formatGeneralizedDate } from "@/utils/date";
-import { releaseArtists } from "@/utils/releases";
+import { getReleaseArtists } from "@/utils/releases";
 
 type ReleaseDetailsProps = {
   entry: EntryByIdResult;
@@ -59,7 +59,7 @@ const ReleaseDetails: FC<ReleaseDetailsProps> = ({
     childReleases,
   } = release;
 
-  const artists = releaseArtists(release, entry);
+  const artists = getReleaseArtists(entry, release);
 
   return (
     <div className="pt-[0.65rem] text-[0.92em]">
