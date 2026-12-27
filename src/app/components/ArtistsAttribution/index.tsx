@@ -33,7 +33,6 @@ const ArtistsAttribution: FC<ArtistsAttributionProps> = ({
   }
 
   const hasMainArtists = artists.some((a) => a.isMainArtist);
-
   const sortedArtists = artists.sort(compareArtistsForDisplay);
 
   return (
@@ -45,7 +44,7 @@ const ArtistsAttribution: FC<ArtistsAttributionProps> = ({
             {hasMainArtists && !artist.isMainArtist && `also featuring: `}
             <button
               type="button"
-              className={`m-0 cursor-pointer border-none bg-transparent p-0 ${artist.isMainArtist ? "text-[1.12em] leading-[1.25] font-bold tracking-[0.01em]" : "text-[length:inherit]"} hover:underline`}
+              className={`m-0 cursor-pointer border-none bg-transparent p-0 ${!artist.isMainArtist && hasMainArtists ? "text-[length:inherit]" : "text-[1.12em] leading-[1.25] font-bold tracking-[0.01em]"} hover:underline`}
               onClick={() => onOpenArtist(artist.artistId)}
             >
               {artist.artistName}
