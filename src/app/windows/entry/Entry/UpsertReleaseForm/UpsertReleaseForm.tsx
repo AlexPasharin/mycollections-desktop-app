@@ -1069,7 +1069,7 @@ const updateReleasesAcrossDbSources = async (
   updateInput: ReturnType<typeof toUpsertMusicalReleaseInput>,
   targets: DbSource[],
 ) => {
-  const { release, formats, tagIds, releaseArtists, relatedReleases } =
+  const { release, formats, tagIds, specialArtists, relatedReleases } =
     updateInput;
 
   const outcomes = await Promise.all(
@@ -1081,7 +1081,7 @@ const updateReleasesAcrossDbSources = async (
             release,
             formats,
             tagIds,
-            releaseArtists,
+            specialArtists,
             relatedReleases,
           },
           source,

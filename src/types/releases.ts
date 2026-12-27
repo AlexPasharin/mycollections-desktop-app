@@ -116,7 +116,8 @@ export type MusicalReleaseRelatedReleaseInput = {
 export type MusicalReleaseSpecialArtistInput = {
   artistId: string;
   entryArtistAltNameId: string | null;
-  isReleasesMainArtist: boolean;
+  isReleasesMainArtist: boolean | null;
+  artistNotIncluded?: boolean;
 };
 
 interface UpsertMusicalReleaseBase {

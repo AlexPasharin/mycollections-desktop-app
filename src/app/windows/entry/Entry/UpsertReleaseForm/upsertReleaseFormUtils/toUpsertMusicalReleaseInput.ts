@@ -41,18 +41,57 @@ export const toUpsertMusicalReleaseInput = (
   release: toMusicalReleaseRowFromForm(args),
   formats: toReleaseFormatsFromForm(args.formats),
   tagIds: toReleaseTagIdsFromForm(args.selectedTags),
-  specialArtists: toSpecialArtistsFromForm(args.specialArtists),
+  specialArtists: toSpecialArtistsFromForm(args.releaseArtists, args.entry),
   relatedReleases: toRelatedReleasesFromForm(args.relatedReleases),
 });
 
-export const toSpecialArtistsFromForm = (
+const toSpecialArtistsFromForm = (
   rows: UpsertArtistRow[],
-): MusicalReleaseSpecialArtistInput[] =>
-  rows.map(({ artistId, entryArtistAltNameId, isMainArtist }) => ({
-    artistId,
-    entryArtistAltNameId: nullIfEmpty(entryArtistAltNameId),
-    isReleasesMainArtist: isMainArtist,
-  }));
+  entry: UpsertReleaseFormEntry,
+): MusicalReleaseSpecialArtistInput[] => {
+  const releaseArtistsMap = new Map(rows.map((a) => [a.artistId, a]));
+  const entryArtistsMap = new Map(entry.artists.map((a) => [a.artistId, a]));
+
+  const specialArtistsInput: MusicalReleaseSpecialArtistInput[] = [];
+
+  // mark all entry artists excluded as release's special artist with "artistNotIncluded: true" flag
+  entry.artists.forEach((a) => {
+    if (!releaseArtistsMap.has(a.artistId)) {
+      specialArtistsInput.push({
+        artistId: a.artistId,
+        entryArtistAltNameId: a.entryArtistAltNameId
+          ? nullIfEmpty(a.entryArtistAltNameId)
+          : null,
+        isReleasesMainArtist: a.isEntriesMainArtist,
+        artistNotIncluded: true,
+      });
+    }
+  });
+
+  rows.forEach((a) => {
+    const existingEntryArtistAssociation = entryArtistsMap.get(a.artistId);
+    const normalizedEntryArtistAltNameId = nullIfEmpty(a.entryArtistAltNameId);
+
+    // skip artist if it has exactly same association details as for entry, so does not qualify as release's "special artist"
+    if (
+      existingEntryArtistAssociation &&
+      normalizedEntryArtistAltNameId ===
+        existingEntryArtistAssociation.entryArtistAltNameId &&
+      a.isMainArtist ===
+        (existingEntryArtistAssociation.isEntriesMainArtist ?? false)
+    ) {
+      return;
+    }
+
+    specialArtistsInput.push({
+      artistId: a.artistId,
+      entryArtistAltNameId: normalizedEntryArtistAltNameId,
+      isReleasesMainArtist: a.isMainArtist,
+    });
+  });
+
+  return specialArtistsInput;
+};
 
 export const toRelatedReleasesFromForm = (
   rows: UpsertReleaseFormRelatedReleaseRow[],
